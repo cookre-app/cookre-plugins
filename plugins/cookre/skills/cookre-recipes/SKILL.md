@@ -63,10 +63,34 @@ text has none, and `context` for where it came from, such as a book or a relativ
   recipe *saved*, edit each amount. If they only want to know the quantities, calculate and tell
   them, without editing.
 
+## Bread hydration
+
+For a bread, `get_recipe` ends with a **Dough** section: how much of each ingredient is mixed into the
+dough, and whether it adds water to the dough. The app works these out and calculates hydration from them.
+When one is wrong, or the cook asks, correct it with `edit_recipe`'s `set_dough`:
+
+- `mixedIn` is `"all"`, `"none"`, or the grams mixed in at the recipe's written size.
+- `addsWater` is whether the flour can use the ingredient's water. It can't be set for flour, starter, plain
+  water or anything dry.
+
+| | `mixedIn` | `addsWater` |
+|---|---|---|
+| Milk, eggs | `"all"` | `true` |
+| Raisins, oats | `"all"` | `false` |
+| Egg wash, brushing butter | `"none"` | leave it out |
+
+The app calls these **Mixed into the dough** and **Adds water to the dough**, under **Edit Dough** on the
+**Analysis** tab. Use those names with the cook.
+
+- Something marked **set by hand** was somebody's choice. Don't change it unless the cook asks.
+- An ingredient with no entry has no settings yet. The app works them out when the cook opens the recipe's
+  **Analysis** tab, and again after its ingredients or steps change. Say so rather than retrying.
+- These settings aren't in the app's History. To undo one, set it back.
+
 ## Edits are safe
 
-Every edit is saved at once as one revision that the cook can undo in the app's History, named
-for your assistant. So don't ask "are you sure?" before an ordinary edit. Do the edit, then say
+Except for dough settings, every edit is saved at once as one revision that the cook can undo in the
+app's History, named for your assistant. So don't ask "are you sure?" before an ordinary edit. Do the edit, then say
 plainly what changed. Ask first only when the request is ambiguous about *what* to change.
 
 ## Collections
