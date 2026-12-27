@@ -16,7 +16,7 @@ from this assistant, then confirm on their iPhone with a code. Until they do, th
 in the conversation. When they ask about their recipes and you can't find the tools:
 
 - Tell them in one or two sentences that Cook:RE isn't connected to this assistant yet. Then send them to
-  the setup guide at **https://www.cookre.app/docs/v1.2/assistant-setup**, which walks through
+  the setup guide at **https://www.cookre.app/docs/assistant-setup**, which walks through
   connecting an assistant on a computer and pairing with the app. It needs Cook:RE Unlimited.
 - Don't try to reach Cook:RE another way, such as a shell command, a web request or a search of
   the connector directory. There is no other way in, and nothing you find there is their library.
@@ -63,10 +63,20 @@ text has none, and `context` for where it came from, such as a book or a relativ
   recipe *saved*, edit each amount. If they only want to know the quantities, calculate and tell
   them, without editing.
 
+## What the tools say comes first
+
+This skill is the general workflow, and your copy of it may be older or newer than the cook's app. Cook:RE's
+tools are always current, and their results explain the features they show you.
+
+- When a tool result or description disagrees with this skill, follow the tool.
+- `search_recipes` and `get_recipe` say which app version the cook's devices run, most recent first.
+  Describe the app as the first one has it. If a feature needs a later version, say it needs an update.
+- Link the guides the result gives you, which match that version.
+
 ## Edits are safe
 
-Every edit is saved at once as one revision that the cook can undo in the app's History, named
-for your assistant. So don't ask "are you sure?" before an ordinary edit. Do the edit, then say
+Unless a tool says otherwise, every edit is saved at once as one revision that the cook can undo in the
+app's History, named for your assistant. So don't ask "are you sure?" before an ordinary edit. Do the edit, then say
 plainly what changed. Ask first only when the request is ambiguous about *what* to change.
 
 ## Collections
@@ -86,4 +96,4 @@ unrelated recipe.
 
 Guides for the cook, which you can link: https://www.cookre.app/docs (scaling and editing:
 https://www.cookre.app/docs/scaling-and-editing, connecting an assistant:
-https://www.cookre.app/docs/v1.2/assistant-setup).
+https://www.cookre.app/docs/assistant-setup).
