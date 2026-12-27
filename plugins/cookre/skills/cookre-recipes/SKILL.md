@@ -16,7 +16,7 @@ from this assistant, then confirm on their iPhone with a code. Until they do, th
 in the conversation. When they ask about their recipes and you can't find the tools:
 
 - Tell them in one or two sentences that Cook:RE isn't connected to this assistant yet. Then send them to
-  the setup guide at **https://www.cookre.app/docs/v1.2/assistant-setup**, which walks through
+  the setup guide at **https://www.cookre.app/docs/assistant-setup**, which walks through
   connecting an assistant on a computer and pairing with the app. It needs Cook:RE Unlimited.
 - Don't try to reach Cook:RE another way, such as a shell command, a web request or a search of
   the connector directory. There is no other way in, and nothing you find there is their library.
@@ -63,33 +63,19 @@ text has none, and `context` for where it came from, such as a book or a relativ
   recipe *saved*, edit each amount. If they only want to know the quantities, calculate and tell
   them, without editing.
 
-## Bread hydration
+## What the tools say comes first
 
-For a bread, `get_recipe` ends with a **Dough** section: how much of each ingredient is mixed into the
-dough, and whether it adds water to the dough. The app works these out and calculates hydration from them.
-When one is wrong, or the cook asks, correct it with `edit_recipe`'s `set_dough`:
+This skill is the general workflow, and your copy of it may be older or newer than the cook's app. Cook:RE's
+tools are always current, and their results explain the features they show you.
 
-- `mixedIn` is `"all"`, `"none"`, or the grams mixed in at the recipe's written size.
-- `addsWater` is whether the flour can use the ingredient's water. It can't be set for flour, starter, plain
-  water or anything dry.
-
-| | `mixedIn` | `addsWater` |
-|---|---|---|
-| Milk, eggs | `"all"` | `true` |
-| Raisins, oats | `"all"` | `false` |
-| Egg wash, brushing butter | `"none"` | leave it out |
-
-The app calls these **Mixed into the dough** and **Adds water to the dough**, under **Edit Dough** on the
-**Analysis** tab. Use those names with the cook.
-
-- Something marked **set by hand** was somebody's choice. Don't change it unless the cook asks.
-- An ingredient with no entry has no settings yet. The app works them out when the cook opens the recipe's
-  **Analysis** tab, and again after its ingredients or steps change. Say so rather than retrying.
-- These settings aren't in the app's History. To undo one, set it back.
+- When a tool result or description disagrees with this skill, follow the tool.
+- `search_recipes` and `get_recipe` say which app version the cook's devices run, most recent first.
+  Describe the app as the first one has it. If a feature needs a later version, say it needs an update.
+- Link the guides the result gives you, which match that version.
 
 ## Edits are safe
 
-Except for dough settings, every edit is saved at once as one revision that the cook can undo in the
+Unless a tool says otherwise, every edit is saved at once as one revision that the cook can undo in the
 app's History, named for your assistant. So don't ask "are you sure?" before an ordinary edit. Do the edit, then say
 plainly what changed. Ask first only when the request is ambiguous about *what* to change.
 
@@ -110,4 +96,4 @@ unrelated recipe.
 
 Guides for the cook, which you can link: https://www.cookre.app/docs (scaling and editing:
 https://www.cookre.app/docs/scaling-and-editing, connecting an assistant:
-https://www.cookre.app/docs/v1.2/assistant-setup).
+https://www.cookre.app/docs/assistant-setup).
