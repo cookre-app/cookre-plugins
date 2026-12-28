@@ -17,10 +17,10 @@ remote MCP server at `https://api.cookre.app/mcp` (OAuth). It carries:
   manifest and MCP reference, with OpenAI's listing metadata under `extensions["com.openai"]`.
 - `skills/cookre-recipes/`: the workflow the assistant needs (search before asking, read before
   editing, pass `baseRev` and `snapshot`, use L and S handles, what Cook:RE cannot do).
-- `assets/`: logo and composer icons, made from the app icon.
+- `openai/assets/` (at the repository root): OpenAI's logo and composer icons, made from the app icon.
 - `.claude-plugin/plugin.json`, `.mcp.json`: Claude's manifest and server reference, so the same
   folder serves Claude's plugin directory.
-- `.claude-plugin/icon.png`: the listing's icon, a copy of `assets/logo.png`.
+- `.claude-plugin/icon.png`: the listing's icon, a copy of `openai/assets/logo.png`.
 - `README.md`: written for cooks. Claude's plugin directory shows it as the listing's description.
 
 The repository root's `.claude-plugin/marketplace.json` makes this repository a Claude plugin
@@ -49,7 +49,7 @@ or, in two steps:
 ### Build the OpenAI upload
 
 Keep OpenAI's files in `openai/`, not in `plugins/cookre/`: Anthropic's directory refuses a plugin
-folder that holds OpenAI's `mcp.json`. The build puts them at the ZIP's root.
+folder that holds OpenAI's `mcp.json`, or any image besides the icon. The build puts them at the ZIP's root.
 
 ```bash
 node scripts/build-openai-plugin.mjs                   # dist/cookre-openai-<version>.zip
