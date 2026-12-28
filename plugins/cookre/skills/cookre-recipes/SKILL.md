@@ -18,8 +18,8 @@ in the conversation. When they ask about their recipes and you can't find the to
 - Tell them in one or two sentences that Cook:RE isn't connected to this assistant yet. Then send them to
   the setup guide at **https://www.cookre.app/docs/assistant-setup**, which walks through
   connecting an assistant on a computer and pairing with the app. It needs Cook:RE Unlimited.
-- Don't try to reach Cook:RE another way, such as a shell command, a web request or a search of
-  the connector directory. There is no other way in, and nothing you find there is their library.
+- The cook's library can be read only through a connected Cook:RE. Until it's connected, say that you
+  can't see their recipes.
 - Don't guess at their recipes or answer from a general recipe instead.
 
 ## Find, read, then edit
