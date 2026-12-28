@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Builds the upload ZIP for OpenAI's plugin portal from plugins/cookre.
+// Builds the upload ZIP for OpenAI's plugin portal from plugins/cookre, plus the manifests in
+// openai/. Those live outside the plugin folder because Anthropic's directory refuses a
+// submission whose folder holds OpenAI's mcp.json.
 //
 //   node scripts/build-openai-plugin.mjs [--without-claude]
 //
@@ -14,6 +16,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(root, 'plugins/cookre');
+const openai = join(root, 'openai');
+const OPENAI_FILES = ['plugin.json', 'mcp.json'];
 const withoutClaude = process.argv.includes('--without-claude');
 const CLAUDE_FILES = ['.claude-plugin', '.mcp.json'];
 
@@ -33,17 +37,19 @@ function files(directory) {
   });
 }
 
-const manifest = JSON.parse(readFileSync(join(source, 'plugin.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(join(openai, 'plugin.json'), 'utf8'));
 const included = files(source)
   .map((path) => relative(source, path))
   .filter((path) => !path.startsWith('.DS_Store') && !path.endsWith('/.DS_Store'))
   .filter((path) => !(withoutClaude && CLAUDE_FILES.some((name) => path === name || path.startsWith(`${name}/`))))
+  .concat(OPENAI_FILES)
   .sort();
+const locate = (path) => join(OPENAI_FILES.includes(path) ? openai : source, path);
 
 const problems = [];
 for (const path of included) {
   if (/\.(png|jpe?g|gif|webp)$/i.test(path)) continue;
-  const text = readFileSync(join(source, path), 'utf8');
+  const text = readFileSync(locate(path), 'utf8');
   for (const pattern of SECRET_PATTERNS) if (pattern.test(text)) problems.push(`${path} matches ${pattern}`);
 }
 if (problems.length > 0) {
@@ -70,6 +76,11 @@ mkdirSync(dist, { recursive: true });
 const zip = join(dist, `cookre-openai-${manifest.version}.zip`);
 rmSync(zip, { force: true });
 // The package's files sit at the ZIP's root, with plugin.json first-level.
-execFileSync('zip', ['-X', '-q', zip, ...included], { cwd: source, stdio: 'inherit' });
+for (const [cwd, paths] of [
+  [source, included.filter((path) => !OPENAI_FILES.includes(path))],
+  [openai, OPENAI_FILES],
+]) {
+  execFileSync('zip', ['-X', '-q', zip, ...paths], { cwd, stdio: 'inherit' });
+}
 console.log(`${relative(root, zip)} (${statSync(zip).size} bytes)${withoutClaude ? ', without Claude files' : ''}`);
 for (const path of included) console.log(`  ${path}`);
