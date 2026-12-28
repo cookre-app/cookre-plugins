@@ -11,7 +11,7 @@ const read = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const marketplace = read('.claude-plugin/marketplace.json');
 const entry = marketplace.plugins.find((plugin) => plugin.name === 'cookre');
 const versions = {
-  'plugins/cookre/plugin.json': read('plugins/cookre/plugin.json').version,
+  'openai/plugin.json': read('openai/plugin.json').version,
   'plugins/cookre/.claude-plugin/plugin.json': read('plugins/cookre/.claude-plugin/plugin.json').version,
   '.claude-plugin/marketplace.json (cookre)': entry?.version,
 };
