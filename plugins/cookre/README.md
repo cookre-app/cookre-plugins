@@ -41,13 +41,27 @@ assistant is an experimental feature, and Cook:RE links one assistant at a time.
 - Collection changes are shown to you first and made only after you agree. They aren't in a
   recipe's History; ask the assistant to put things back.
 
+## Other AI models that handle your recipes
+
+Your assistant isn't the only AI involved. Cook:RE's server passes some recipe text to other AI
+models, through a service called [OpenRouter](https://openrouter.ai):
+
+- **When your assistant adds a recipe**, Muse Ember, a model made by Meta, reads the text and writes
+  the structured ingredients and steps that Cook:RE saves and your assistant shows you. Jev, a model
+  made by TypeSafe, settles details such as which ingredient a line means.
+- **When your assistant edits a recipe**, Muse Ember may read the ingredients and steps to work out
+  which ingredients each step uses.
+
+OpenRouter sends Muse Ember requests to Meta, Microsoft Azure or Google, and Jev requests to
+TypeSafe. Searching, reading and organizing recipes don't use these models.
+
 ## Privacy
 
 The plugin connects only to Cook:RE's server, `api.cookre.app`. While an assistant is connected,
 Cook:RE keeps a copy of your recipes there so the assistant can read and edit them. When the
-assistant adds or edits a recipe, the server may send its text to an AI model provider to work out
-the ingredients and steps. Disconnecting your last assistant, in Preferences, then Assistant,
-deletes the copy on Cook:RE's server. See the
+assistant adds or edits a recipe, its text may also go to the AI models described above.
+Disconnecting your last assistant, in Preferences, then Assistant, deletes the copy on Cook:RE's
+server. See the
 [privacy policy](https://www.cookre.app/privacy) and [terms](https://www.cookre.app/terms).
 
 ## Help
