@@ -20,6 +20,7 @@ remote MCP server at `https://api.cookre.app/mcp` (OAuth). It carries:
 - `assets/`: logo and composer icons, made from the app icon.
 - `.claude-plugin/plugin.json`, `.mcp.json`: Claude's manifest and server reference, so the same
   folder serves Claude's plugin directory.
+- `README.md`: written for cooks. Claude's plugin directory shows it as the listing's description.
 
 The repository root's `.claude-plugin/marketplace.json` makes this repository a Claude plugin
 marketplace that lists the plugin.
@@ -59,7 +60,7 @@ Claude files.
 
 ```bash
 claude plugin validate --strict .               # the marketplace
-claude plugin validate --strict plugins/cookre  # the plugin
+claude plugin validate --strict --profile directory plugins/cookre  # the plugin, by the directory's rules
 node scripts/check-versions.mjs                 # the three manifests agree on the version
 ```
 
